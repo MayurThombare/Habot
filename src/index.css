@@ -1,0 +1,151 @@
+/* ============================================================
+   index.css – Global styles for Habot Connect Service Form
+   Tailwind directives + custom overrides
+   ============================================================ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Google Fonts are loaded via index.html <link> ─────────── */
+
+/* ── CSS Custom Properties ──────────────────────────────────── */
+:root {
+  --color-bg:      #f2ede7;
+  --color-card:    #ffffff;
+  --color-primary: #1a4a32;
+  --color-accent:  #c8941f;
+  --color-border:  #e0d9cf;
+  --color-muted:   #6b7280;
+  --color-error:   #b91c1c;
+  --color-success: #166534;
+}
+
+/* ── Base Reset & Body ──────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Sora', sans-serif;
+  background-color: var(--color-bg);
+  background-image:
+    radial-gradient(ellipse at 10% 15%, rgba(200,148,31,0.10) 0%, transparent 55%),
+    radial-gradient(ellipse at 90% 85%, rgba(26,74,50,0.08) 0%, transparent 55%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+}
+
+/* ── Typography ─────────────────────────────────────────────── */
+h1, h2, h3 {
+  font-family: 'DM Serif Display', Georgia, serif;
+}
+
+/* ── Form Controls – base styles ────────────────────────────── */
+@layer components {
+
+  /* Text / number / email / tel inputs */
+  .form-input {
+    @apply w-full px-3.5 py-2.5 rounded-xl border border-[#e0d9cf]
+           font-body text-sm text-gray-800 bg-white
+           transition-all duration-200 outline-none
+           placeholder:text-gray-400;
+  }
+
+  .form-input:focus {
+    @apply border-forest-700 ring-2 ring-forest-700/10;
+  }
+
+  .form-input.error {
+    @apply border-red-600 bg-red-50;
+  }
+
+  /* Select */
+  .form-select {
+    @apply form-input appearance-none cursor-pointer pr-10;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+  }
+
+  /* Textarea */
+  .form-textarea {
+    @apply form-input resize-y min-h-[100px];
+  }
+
+  /* Field label */
+  .field-label {
+    @apply block text-xs font-semibold text-gray-700 mb-1.5 tracking-wide uppercase;
+  }
+
+  /* Error message */
+  .field-error-msg {
+    @apply flex items-center gap-1.5 text-xs font-medium text-red-600 mt-1.5;
+  }
+
+  /* Primary button */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2
+           px-7 py-3 rounded-xl
+           bg-forest-800 text-white
+           text-sm font-semibold tracking-wide
+           transition-all duration-200
+           hover:bg-forest-700 hover:shadow-btn hover:-translate-y-0.5
+           active:translate-y-0
+           disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:hover:shadow-none;
+  }
+
+  /* Secondary button */
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2
+           px-5 py-3 rounded-xl
+           border border-[#e0d9cf] bg-white
+           text-sm font-medium text-gray-500
+           transition-all duration-200
+           hover:border-gray-400 hover:text-gray-700 hover:bg-gray-50;
+  }
+
+  /* Radio card */
+  .radio-card {
+    @apply flex items-center gap-3 px-4 py-3
+           rounded-xl border border-[#e0d9cf] bg-white
+           cursor-pointer text-sm font-medium text-gray-700
+           transition-all duration-200
+           hover:border-forest-600 hover:bg-forest-50
+           select-none;
+  }
+
+  .radio-card.selected {
+    @apply border-forest-700 bg-forest-50 text-forest-800;
+  }
+
+  /* Checkbox card */
+  .checkbox-card {
+    @apply flex items-center gap-3 px-3.5 py-3
+           rounded-xl border border-[#e0d9cf] bg-white
+           cursor-pointer text-sm font-medium text-gray-700
+           transition-all duration-200
+           hover:border-forest-600 hover:bg-forest-50
+           select-none;
+  }
+
+  .checkbox-card.selected {
+    @apply border-forest-700 bg-forest-50 text-forest-800;
+  }
+}
+
+/* ── Scrollbar (webkit) ──────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d1cdc6;
+  border-radius: 99px;
+}
