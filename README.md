@@ -127,3 +127,4 @@ habot-connect/
 | React & Tailwind Proficiency  | Hooks, component composition, `@layer components` |
 | Code Quality                  | Modular files, JSDoc comments, descriptive naming, ESLint |
 # Habot
+# Habot
